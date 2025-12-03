@@ -2,9 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "export",
-  // ⚠️ IMPORTANT: Décommentez cette ligne UNIQUEMENT pour le build GitHub Pages
-  // Remplacez 'NOM-DU-REPO' par le nom exact de votre repository GitHub
-  // basePath: "/NOM-DU-REPO",
+  // ⚠️ IMPORTANT: Changez "minutor_next" si votre repo a un nom différent
+  basePath: "/minutor_next",
   images: { unoptimized: true },
 };
 
