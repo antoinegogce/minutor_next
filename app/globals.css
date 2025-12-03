@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0f;
+  --foreground: #ededed;
+  --neon-cyan: #00fff2;
+  --neon-pink: #ff00ff;
+  --neon-glow: 0 0 10px #00fff2, 0 0 20px #00fff2, 0 0 40px #00fff2;
+  --button-glow: 0 0 5px #00fff2, 0 0 10px #00fff2;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Courier New", Courier, monospace;
+  min-height: 100vh;
+}
+
+/* Container principal */
+.timer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  background: radial-gradient(ellipse at center, #0f0f1a 0%, #0a0a0f 100%);
+}
+
+/* Affichage du temps */
+.timer-display {
+  font-family: "Courier New", Courier, monospace;
+  font-size: clamp(4rem, 15vw, 10rem);
+  font-weight: bold;
+  color: var(--neon-cyan);
+  text-shadow: var(--neon-glow);
+  letter-spacing: 0.1em;
+  margin-bottom: 3rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    text-shadow: 0 0 10px #00fff2, 0 0 20px #00fff2, 0 0 40px #00fff2;
+  }
+  50% {
+    text-shadow: 0 0 15px #00fff2, 0 0 30px #00fff2, 0 0 60px #00fff2,
+      0 0 80px #00fff2;
+  }
+}
+
+/* Contrôles */
+.timer-controls {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Boutons */
+.timer-button {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 1rem 2.5rem;
+  border: 2px solid var(--neon-cyan);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--neon-cyan);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.timer-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 255, 242, 0.2),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.timer-button:hover::before {
+  left: 100%;
+}
+
+.timer-button:hover {
+  box-shadow: var(--button-glow);
+  background: rgba(0, 255, 242, 0.1);
+}
+
+.timer-button:active {
+  transform: scale(0.98);
+}
+
+.timer-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.timer-button:disabled:hover {
+  box-shadow: none;
+  background: transparent;
+}
+
+/* Bouton Pause - couleur différente */
+.timer-button.pause {
+  border-color: #ffaa00;
+  color: #ffaa00;
+}
+
+.timer-button.pause:hover {
+  box-shadow: 0 0 5px #ffaa00, 0 0 10px #ffaa00;
+  background: rgba(255, 170, 0, 0.1);
+}
+
+.timer-button.pause::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 170, 0, 0.2),
+    transparent
+  );
+}
+
+/* Bouton Reset */
+.timer-button.reset {
+  border-color: #ff4466;
+  color: #ff4466;
+}
+
+.timer-button.reset:hover {
+  box-shadow: 0 0 5px #ff4466, 0 0 10px #ff4466;
+  background: rgba(255, 68, 102, 0.1);
+}
+
+.timer-button.reset::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 68, 102, 0.2),
+    transparent
+  );
+}
+
+/* Message limite atteinte */
+.timer-limit-message {
+  margin-top: 2rem;
+  font-size: 1.1rem;
+  color: #ff4466;
+  text-shadow: 0 0 10px #ff4466;
+  animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .timer-controls {
+    flex-direction: column;
+    width: 100%;
+    max-width: 250px;
+  }
+
+  .timer-button {
+    width: 100%;
+  }
+}
